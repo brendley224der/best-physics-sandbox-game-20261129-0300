@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleyard — build it, break it</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #12324a;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  #toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    padding: 8px 10px; background: #1d3a52; color: #eaf4fb; }
+  #toolbar .logo { font-weight: 800; font-size: 20px; letter-spacing: 1px;
+    color: #ffd94d; margin-right: 8px; white-space: nowrap; }
+  #toolbar .group { display: flex; gap: 4px; align-items: center;
+    border-left: 1px solid rgba(255,255,255,0.18); padding-left: 8px; }
+  #toolbar .group .lbl { font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.5px; color: #9fc3d8; margin-right: 2px; }
+  button { border: 1px solid rgba(255,255,255,0.25); background: #2a4d68;
+    color: #eaf4fb; border-radius: 8px; padding: 6px 9px; font-size: 13px;
+    cursor: pointer; white-space: nowrap; }
+  button:hover { background: #37648a; }
+  button.active { background: #ffd94d; color: #12324a; border-color: #ffd94d;
+    font-weight: 700; }
+  button.muted { opacity: 0.55; }
+  #stats { margin-left: auto; display: flex; gap: 12px; font-size: 13px;
+    color: #cfe6f5; white-space: nowrap; }
+  #stats b { color: #ffd94d; }
+  #stage { flex: 1; position: relative; min-height: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; }
+  #help { padding: 5px 12px; background: #1d3a52; color: #9fc3d8; font-size: 12px; }
+  #help b { color: #eaf4fb; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <span class="logo">TUMBLEYARD</span>
+  <div class="group"><span class="lbl">Build</span>
+    <button data-part="beam" title="Beam (1): drag to place">Beam</button>
+    <button data-part="girder" title="Girder (2): drag to place">Girder</button>
+    <button data-part="box" title="Crate (3): click to drop">Crate</button>
+    <button data-part="ball" title="Ball (4): click to drop">Ball</button>
+    <button data-part="wheel" title="Wheel (5): click to drop">Wheel</button>
+    <button data-part="rope" title="Rope (6): drag to hang">Rope</button>
+    <button data-part="balloon" title="Balloon (7): click to float">Balloon</button>
+    <button data-part="bomb" title="Bomb (8): click to detonate">Bomb</button>
+  </div>
+  <div class="group"><span class="lbl">Tool</span>
+    <button data-tool="build" title="Build (B)">Build</button>
+    <button data-tool="grab" title="Grab (G): drag parts around">Grab</button>
+    <button data-tool="erase" title="Erase (E)">Erase</button>
+  </div>
+  <div class="group"><span class="lbl">Yard</span>
+    <button data-preset="tower">Sky Tower</button>
+    <button data-preset="bridge">Drawbridge</button>
+    <button data-preset="roller">Roller Run</button>
+    <button data-preset="cart">Catapult Cart</button>
+  </div>
+  <div class="group">
+    <button id="btn-pause" title="Pause (Space)">Pause</button>
+    <button id="btn-clear" title="Clear (C)">Clear</button>
+    <button id="btn-sound" title="Sound on/off">Sound</button>
+  </div>
+  <div id="stats">
+    <span id="stat-tool">Tool: Beam</span>
+    <span id="stat-parts">Parts: 0</span>
+    <span id="stat-banked">Banked: 0/3</span>
+    <span id="stat-tallest">Tallest: 0 px</span>
+    <span id="stat-standing">Standing: 0.0s</span>
+  </div>
+</div>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"
+    aria-label="Tumbleyard: a physics sandbox. Build towers, bridges and carts from beams, crates, balls and wheels, then watch them stand or fall."></canvas>
+</div>
+<div id="help"><b>How to play:</b> drag to place beams, girders and ropes &middot; click to drop crates, balls, wheels, balloons and bombs &middot; <b>1–8</b> pick a part, <b>G</b> grab, <b>E</b> erase, <b>Space</b> pause, <b>C</b> clear &middot; bank 3 balls in the green goal, keep a tower standing 10 seconds.</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
